@@ -1,51 +1,15 @@
-# absec-mcp
+# absec-mcp (moved)
 
-Production **MCP server** for Cursor / VS Code Copilot — review diffs and files with the **same absec rule IDs** as CI.
+`@agentbreach/absec-mcp` is now developed in the absec monorepo:
+**https://github.com/AgentBreach/absec/tree/main/packages/mcp**
 
-By [Agent Breach](https://agentbreach.com). Complements Agent Breach DAST. **No account required.** Not a pentest.
+The npm package name, the `absec-mcp` binary and the six tools (`review_diff`, `review_file`, `review_paths`, `explain_finding`, `apply_fix_preview`, `list_rules`) are unchanged. From 0.2.0 the review tools also run gitleaks, osv-scanner and opengrep/semgrep when installed, report per-engine coverage, and mark proof candidates.
 
-## 60-second win (Cursor)
-
-Add to `.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "absec": {
-      "command": "npx",
-      "args": ["-y", "@agentbreach/absec-mcp@0.1.0"],
-      "env": {
-        "ABSEC_WORKSPACE": "${workspaceFolder}"
-      }
-    }
-  }
-}
+```bash
+claude mcp add absec -- npx -y @agentbreach/absec-mcp@0.2.0
 ```
 
-Then ask the agent: “Run absec review_diff on staged changes.”
-
-## VS Code Copilot Chat (MCP)
-
-Same npx command in MCP settings. Tools appear as `review_diff`, `review_file`, etc.
-
-## Tools
-
-| Tool | Purpose |
-|------|---------|
-| `review_diff` | staged / unstaged / all changed files |
-| `review_file` | one path (workspace-sandboxed) |
-| `review_paths` | batch scan (capped) |
-| `explain_finding` | rule catalog / CWE / fix |
-| `apply_fix_preview` | unified-diff preview (**does not write**) |
-| `list_rules` | catalog |
-
-Suppress with `# absec-ignore: ABSEC-JWT-001` or project `absec.config.json`.
-
-## Safety
-
-- Local rule engine only (no Agent Breach cloud)
-- Refuses path escape and secret-like filenames (`.env`, `*.pem`)
-- Redacts secret snippets in findings from `@agentbreach/absec-core`
+This repository is kept for history (0.1.0). Please open issues and pull requests on AgentBreach/absec.
 
 ## License
 
